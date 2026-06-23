@@ -15,6 +15,7 @@ extern void free_sdcard();
 extern lv_font_t myfont;
 
 lv_obj_t * label;
+lv_obj_t * img;
 void set_mylabel(char *text)
 {
     lv_label_set_text(label, text);
@@ -30,16 +31,7 @@ static void btn_event_get(lv_event_t * e)
     //     lv_label_set_text(label, "HTTP GET FAIL");
     // }
 
-    lv_fs_file_t f;
-    lv_fs_res_t res;
-    res = lv_fs_open(&f, "A:/test.jpg", LV_FS_MODE_RD);
-    if(res != LV_FS_RES_OK) {
-        lv_label_set_text(label, "打开文件失败"); 
-    }else{
-        lv_label_set_text(label, "打开文件成功"); 
-    }
-   
-    lv_fs_close(&f);
+    lv_image_set_src(img, "A:/chair.bin");
 }
 
 
@@ -62,10 +54,10 @@ void example_lvgl_demo_ui(lv_display_t *disp)
     lv_font_t *my_font = lv_binfont_create("A:/myfont.bin");
     if(my_font == NULL) return;
 
-    // lv_obj_t * img = lv_image_create(lv_screen_active());
+    img = lv_image_create(lv_screen_active());
     // LV_IMAGE_DECLARE(chair);
-    // lv_image_set_src(img, &chair);
-    // lv_obj_center(img);
+    
+    lv_obj_center(img);
     // lv_obj_set_size(img,241,322);
     // lv_image_set_align(img,LV_IMAGE_ALIGN_STRETCH);
 
@@ -83,7 +75,7 @@ void example_lvgl_demo_ui(lv_display_t *disp)
 
     lv_obj_t * label2 = lv_label_create(btn);          /*Add a label to the button*/
     lv_obj_set_style_text_font(label2, my_font, 0);
-    lv_label_set_text(label2, "打开文件");                     /*Set the labels text*/
+    lv_label_set_text(label2, "加载图片");                     /*Set the labels text*/
     lv_obj_center(label2);
 
     lv_obj_t * btn2 = lv_button_create(lv_screen_active());     /*Add a button the current screen*/

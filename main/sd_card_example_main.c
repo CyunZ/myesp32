@@ -24,10 +24,10 @@ static const char *TAG = "example";
 
 // Pin assignments can be set in menuconfig, see "SD SPI Example Configuration" menu.
 // You can also change the pin assignments here by changing the following 4 lines.
-#define PIN_NUM_MISO  14
-#define PIN_NUM_MOSI  12
-#define PIN_NUM_CLK   27
-#define PIN_NUM_CS    13
+#define PIN_NUM_MISO  27
+#define PIN_NUM_MOSI  25
+#define PIN_NUM_CLK   26
+#define PIN_NUM_CS    32
 
 sdmmc_card_t *card;
 sdmmc_host_t host = SDSPI_HOST_DEFAULT();
@@ -96,7 +96,7 @@ void init_mysdcard(void)
     // Example: for fixed frequency of 10MHz, use host.max_freq_khz = 10000;
     
     host.slot = SPI3_HOST;
-    host.max_freq_khz = 400;
+    host.max_freq_khz = 30000;
 
     // For SoCs where the SD power can be supplied both via an internal or external (e.g. on-board LDO) power supply.
     // When using specific IO pins (which can be used for ultra high-speed SDMMC) to connect to the SD card
