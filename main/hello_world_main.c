@@ -33,6 +33,7 @@ extern void init_mylvgl(void);
 extern void init_mywifi(void);
 extern void init_http_event_group();
 extern void init_mysdcard(void);
+extern void init_myi2s(void);
 
 int flag = 0;
 
@@ -169,5 +170,6 @@ void app_main(void)
     //10.http请求
     init_http_event_group();
 
-    
+    //18.播放WAV音频
+    init_myi2s();
 }
