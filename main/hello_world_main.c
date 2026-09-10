@@ -34,6 +34,7 @@ extern void init_mywifi(void);
 extern void init_http_event_group();
 extern void init_mysdcard(void);
 extern void init_myi2s(void);
+extern void mygmf_playmp3();
 
 int flag = 0;
 
@@ -172,4 +173,7 @@ void app_main(void)
 
     //18.播放WAV音频
     init_myi2s();
+
+    //19.19.ESP-GMF框架播放MP3
+    mygmf_playmp3();
 }

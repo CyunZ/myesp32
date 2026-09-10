@@ -21,3 +21,7 @@ dependencies:
   lvgl/lvgl: ^9.5.0
   sd_card:
     path: ${IDF_PATH}/examples/storage/sd_card/sdmmc/components/sd_card
+  espressif/gmf_core: {}
+  espressif/gmf_audio: {}
+  espressif/gmf_io: {}
+  espressif/gmf_loader: {}

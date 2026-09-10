@@ -17,7 +17,7 @@
 
 static const char *TAG = "i2s";
 
-static i2s_chan_handle_t tx_handle = NULL;
+i2s_chan_handle_t tx_handle = NULL;
 
 
 /* Example configurations */
@@ -57,7 +57,7 @@ static esp_err_t i2s_driver_init(void)
     };
 
     ESP_ERROR_CHECK(i2s_channel_init_std_mode(tx_handle, &std_cfg));
-    ESP_ERROR_CHECK(i2s_channel_enable(tx_handle));
+    // ESP_ERROR_CHECK(i2s_channel_enable(tx_handle));
     return ESP_OK;
 }
 
@@ -104,6 +104,6 @@ void init_myi2s(void)
     }
 
     /* Play a piece of music in music mode */
-    xTaskCreate(i2s_music, "i2s_music", 4096, NULL, 5, NULL);
+    // xTaskCreate(i2s_music, "i2s_music", 4096, NULL, 5, NULL);
 
 }
