@@ -174,6 +174,6 @@ void app_main(void)
     //18.播放WAV音频
     init_myi2s();
 
-    //19.19.ESP-GMF框架播放MP3
+    //19.ESP-GMF框架播放MP3
     mygmf_playmp3();
 }
