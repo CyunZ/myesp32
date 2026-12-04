@@ -16,6 +16,7 @@
 #include "driver/ledc.h"
 #include "iot_button.h"
 #include "button_gpio.h"
+#include "nvs_flash.h"
 
 #define BLINK_GPIO 18
 
@@ -35,6 +36,8 @@ extern void init_http_event_group();
 extern void init_mysdcard(void);
 extern void init_myi2s(void);
 extern void mygmf_playmp3();
+extern void init_mygatt_client(void);
+extern void init_mygatt_server(void);
 
 int flag = 0;
 
@@ -159,6 +162,15 @@ void app_main(void)
     // button_init(32);
     // xTaskCreate(pwmLED_task,"pwmLED_task",2048,NULL,10,NULL);
 
+
+    /* Initialize NVS — it is used to store PHY calibration data */
+    esp_err_t ret = nvs_flash_init();
+    if  (ret == ESP_ERR_NVS_NO_FREE_PAGES || ret == ESP_ERR_NVS_NEW_VERSION_FOUND) {
+        ESP_ERROR_CHECK(nvs_flash_erase());
+        ret = nvs_flash_init();
+    }
+    ESP_ERROR_CHECK(ret);
+
     //13.SPI驱动SD卡
     init_mysdcard();
 
@@ -166,14 +178,20 @@ void app_main(void)
     init_mylvgl();
 
     //9.连接WIFI
-    init_mywifi();
+    // init_mywifi();
 
     //10.http请求
-    init_http_event_group();
+    // init_http_event_group();
 
     //18.播放WAV音频
     init_myi2s();
 
     //19.ESP-GMF框架播放MP3
     mygmf_playmp3();
+
+    //20~24.GATT客户端
+    init_mygatt_client();
+
+    //20~24.GATT服务器
+    // init_mygatt_server();
 }

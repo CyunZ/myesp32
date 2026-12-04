@@ -16,7 +16,7 @@ void mygmf_playmp3(){
 
     file_io_cfg_t file_io_cfg = FILE_IO_CFG_DEFAULT();
     file_io_cfg.dir        = ESP_GMF_IO_DIR_READER;
-    file_io_cfg.cache_size = 8 * 1024;
+    file_io_cfg.cache_size = 4 * 1024;
     file_io_cfg.cache_caps = MALLOC_CAP_DMA;
 
     esp_gmf_io_handle_t file_io_handle = NULL;
